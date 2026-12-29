@@ -1,16 +1,14 @@
--- 練習用の表。起動するたびに作り直す（本番のDBには絶対につながないこと）
-drop table if exists lessons;
-drop table if exists themes;
+-- 練習用の表。まだ無いときだけ作る（本番のDBには絶対につながないこと）
 
 -- テーマ
-create table themes (
+create table if not exists themes (
 	id bigint primary key
 ,	name varchar(60) not null
 ,	fee integer not null check (fee >= 0)
 );
 
 -- 日程
-create table lessons (
+create table if not exists lessons (
 	id bigint primary key
 ,	theme_id bigint not null references themes (id)
 ,	lesson_date date not null

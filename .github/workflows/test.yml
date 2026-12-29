@@ -93,3 +93,26 @@ jobs:
           }
           Get-Content ..\java.log, ..\vite.log
           exit 1
+      - name: WindowsのPostgreSQLでも動き、起動し直してもデータが残るか
+        env:
+          SPRING_PROFILES_ACTIVE: postgres
+        run: |
+          $svc = Get-Service postgresql* | Select-Object -First 1
+          $svc | Set-Service -StartupType Manual
+          $svc | Start-Service
+          $psql = Join-Path $env:PGBIN 'psql.exe'
+          & $psql --version
+          $env:PGPASSWORD = 'root'
+          & $psql -U postgres -v ON_ERROR_STOP=1 -f db-setup\create.sql
+          if ($LASTEXITCODE) { exit 1 }
+          .\mvnw.cmd -B -ntp test
+          if ($LASTEXITCODE) { exit 1 }
+          $env:PGPASSWORD = 'tea'
+          & $psql -U tea -d tea -c "update themes set fee = 5500 where id = 1"
+          .\mvnw.cmd -B -ntp test
+          if ($LASTEXITCODE) { exit 1 }
+          $r = & $psql -U tea -d tea -Atc "select (select fee from themes where id = 1), count(*) from lessons"
+          Write-Host $r
+          if ($r -ne '5500|5') { exit 1 }
+          & $psql -U tea -d tea -v ON_ERROR_STOP=1 -f db-setup\reset.sql
+          if ($LASTEXITCODE) { exit 1 }

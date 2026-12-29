@@ -65,12 +65,23 @@ select * from lessons;
 
 書き換えてもかまいません。Javaを起動し直すと、見本のデータに戻ります。
 
-### PostgreSQLで動かす（Dockerがあるとき）
+### 自分のPCのPostgreSQLで動かす
+
+入れたデータは、Javaを止めても残ります。PostgreSQL 17を入れたあと、最初の1回だけ、練習用のDBを作ります（パスワードは、PostgreSQLを入れたときに決めたもの）。
 
 ```
-docker compose up -d
+"C:\Program Files\PostgreSQL\17\bin\psql.exe" -U postgres -f db-setup\create.sql
+```
+
+起動のときに `postgres` を指定します。
+
+```
 .\mvnw.cmd spring-boot:run -Dspring-boot.run.profiles=postgres
 ```
+
+DBeaverなどでつなぐときは、ホスト `localhost`、ポート `5432`、データベース・ユーザー・パスワードはどれも `tea` です。最初の状態に戻したいときは `db-setup\reset.sql` を実行し、Javaを起動し直します。
+
+Dockerがあるなら、`docker compose up -d` でも用意できます（この場合 `create.sql` は不要）。
 
 MacやLinuxでは、`.\mvnw.cmd` を `./mvnw` に読み替えてください。
 
