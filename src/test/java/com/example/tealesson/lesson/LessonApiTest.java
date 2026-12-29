@@ -49,6 +49,12 @@ class LessonApiTest {
         assertThat(get("/api/lessons/abc").statusCode()).isEqualTo(400);
     }
 
+    @Test
+    void SQLを打つ画面はH2のときだけ開く() throws Exception {
+        int expected = "postgres".equals(System.getenv("SPRING_PROFILES_ACTIVE")) ? 404 : 200;
+        assertThat(get("/h2-console/").statusCode()).isEqualTo(expected);
+    }
+
     private HttpResponse<String> get(String path) throws Exception {
         HttpRequest request = HttpRequest.newBuilder(URI.create("http://localhost:" + port + path)).build();
         try (HttpClient client = HttpClient.newHttpClient()) {

@@ -4,6 +4,10 @@ spring:
     url: jdbc:h2:mem:tea;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
     username: sa
     password: ""
+  # SQLを打つ画面。自分のPCからだけ開ける（学習用。本番では必ず false にする）
+  h2:
+    console:
+      enabled: true
   sql:
     init:
       mode: always
@@ -20,3 +24,6 @@ spring:
     url: jdbc:postgresql://localhost:5432/tea
     username: tea
     password: tea
+  h2:
+    console:
+      enabled: false

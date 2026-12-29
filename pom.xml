@@ -33,6 +33,11 @@
 			<artifactId>uroborosql</artifactId>
 			<version>${uroborosql.version}</version>
 		</dependency>
+		<!-- ブラウザからH2にSQLを打つ画面（/h2-console） -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-h2console</artifactId>
+		</dependency>
 		<!-- H2＝インストール不要の練習用DB、PostgreSQL＝本番と同じ種類のDB -->
 		<dependency>
 			<groupId>com.h2database</groupId>

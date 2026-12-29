@@ -49,6 +49,22 @@ npm run dev
 
 止めるときは `Ctrl + C`。
 
+### SQLを打つ
+
+Javaを動かしたまま http://localhost:8080/h2-console を開き、次のとおり入れて「Connect」を押します。
+
+| 欄 | 入れるもの |
+|---|---|
+| JDBC URL | `jdbc:h2:mem:tea` |
+| User Name | `sa` |
+| Password | 空のまま |
+
+```
+select * from lessons;
+```
+
+書き換えてもかまいません。Javaを起動し直すと、見本のデータに戻ります。
+
 ### PostgreSQLで動かす（Dockerがあるとき）
 
 ```
