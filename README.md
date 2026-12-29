@@ -1,16 +1,19 @@
 # tea-lesson-java
 
-[紅茶教室アプリ](https://github.com/soufairy/tea-lesson)の「レッスン一覧」を、Java（Spring Boot）と [uroboroSQL](https://github.com/future-architect/uroborosql) で作り直す学習用プロジェクトです。データはすべて見本で、本番のデータベースにはつながりません。
+[紅茶教室アプリ](https://github.com/soufairy/tea-lesson)の「レッスン一覧」を、Vue.js、Java（Spring Boot）、[uroboroSQL](https://github.com/future-architect/uroborosql) で作り直す学習用プロジェクトです。データはすべて見本で、本番のデータベースにはつながりません。
 
 ## しくみ
 
 ```
-ブラウザ → LessonController → LessonService → LessonDao → SQLファイル → データベース
-            窓口              業務の決まり     出し入れ     2WaySQL
+画面（Vue） → LessonController → LessonService → LessonDao → SQLファイル → データベース
+               窓口              業務の決まり     出し入れ     2WaySQL
 ```
 
 | 見る場所 | 内容 |
 |---|---|
+| `frontend/src/App.vue` | 画面の全体 |
+| `frontend/src/components/LessonCard.vue` | レッスン1件分の見た目 |
+| `frontend/src/composables/useLessons.ts` | 読み込みと、画面の状態 |
 | `lesson/LessonController.java` | 依頼を受けて、返事をする |
 | `lesson/LessonService.java` | 募集中・追加募集・満席の決まり |
 | `lesson/LessonDao.java` | SQLファイルを呼ぶ |
@@ -19,13 +22,27 @@
 
 ## 動かす
 
-必要なもの：Java 21 と Maven
+必要なもの：Java 21、Maven、Node.js 22
+
+黒い画面（ターミナル）を2つ開き、それぞれで実行します。
+
+1つ目：Java（窓口）
 
 ```
 mvn spring-boot:run
 ```
 
-ブラウザで開く（動かしている間だけ、自分のPCから見られます）
+2つ目：Vue（画面）
+
+```
+cd frontend
+npm install
+npm run dev
+```
+
+ブラウザで http://localhost:5173 を開くと、画面が出ます（動かしている間だけ、自分のPCから見られます）。
+
+窓口の返事をそのまま見たいとき
 
 - 一覧：http://localhost:8080/api/lessons
 - 空きのある日だけ：http://localhost:8080/api/lessons?availableOnly=true
@@ -43,6 +60,7 @@ mvn spring-boot:run -Dspring-boot.run.profiles=postgres
 
 ```
 mvn test
+cd frontend && npm test
 ```
 
 GitHubにpushすると、H2とPostgreSQLの両方で自動で走ります（Actionsタブ）。

@@ -34,3 +34,34 @@ jobs:
         run: mvn -B -ntp test
         env:
           SPRING_PROFILES_ACTIVE: postgres
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - run: npm install --no-audit --no-fund
+        working-directory: frontend
+      - name: 画面のテスト
+        run: npm test
+        working-directory: frontend
+      - name: 型の確認と組み立て
+        run: npm run build
+        working-directory: frontend
+      - name: 画面からJavaまでつながるか
+        run: |
+          mvn -B -ntp -q spring-boot:run > /tmp/java.log 2>&1 &
+          (cd frontend && npm run dev > /tmp/vite.log 2>&1) &
+          for i in $(seq 60); do
+            if curl -fsS http://localhost:5173/api/lessons -o /tmp/out.json 2>/dev/null; then break; fi
+            sleep 2
+          done
+          cat /tmp/out.json || { cat /tmp/java.log /tmp/vite.log; exit 1; }
+          grep -q '"status":"EXTRA"' /tmp/out.json
+          curl -fsS http://localhost:5173/ | grep -q 'レッスン一覧'

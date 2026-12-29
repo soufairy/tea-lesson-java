@@ -1,0 +1,142 @@
+:root {
+  --cloth: #faf6f3;
+  --mallow: #7a5a86;
+  --ink: #3a3238;
+  --stone: #6f656b;
+  --line: #eadfe2;
+  --rose: #a5435f;
+  --leaf: #41684b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cloth);
+  color: var(--ink);
+  font-family: "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+  line-height: 1.7;
+}
+
+main {
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 32px 18px 64px;
+}
+
+h1 {
+  margin: 0;
+  color: var(--mallow);
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  font-size: 1.625rem;
+  font-weight: 600;
+}
+
+.lead {
+  margin: 4px 0 12px;
+  color: var(--stone);
+  font-size: 0.875rem;
+}
+
+.filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.filter input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--mallow);
+}
+
+.list {
+  display: grid;
+  gap: 12px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card,
+.notice {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.card p,
+.notice p {
+  margin: 0;
+}
+
+.card.full {
+  background: transparent;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.date {
+  font-size: 1.125rem;
+}
+
+.status {
+  padding: 2px 12px;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.status.open {
+  background: #e8f1ea;
+  color: var(--leaf);
+}
+
+.status.extra {
+  background: #fbedf0;
+  color: var(--rose);
+}
+
+.status.full {
+  background: #efe9eb;
+  color: var(--stone);
+}
+
+.card .theme {
+  margin-top: 6px;
+  color: var(--mallow);
+  font-weight: 700;
+}
+
+.detail {
+  color: var(--stone);
+  font-size: 0.875rem;
+}
+
+button {
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--mallow);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--mallow);
+  outline-offset: 2px;
+}
