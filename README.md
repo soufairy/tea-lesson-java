@@ -22,14 +22,14 @@
 
 ## 動かす
 
-必要なもの：Java 21、Maven、Node.js 22
+必要なもの：Java 21、Node.js 22以上（Mavenは、最初の起動のときに自動で用意されます）
 
 黒い画面（ターミナル）を2つ開き、それぞれで実行します。
 
 1つ目：Java（窓口）
 
 ```
-mvn spring-boot:run
+.\mvnw.cmd spring-boot:run
 ```
 
 2つ目：Vue（画面）
@@ -53,13 +53,15 @@ npm run dev
 
 ```
 docker compose up -d
-mvn spring-boot:run -Dspring-boot.run.profiles=postgres
+.\mvnw.cmd spring-boot:run -Dspring-boot.run.profiles=postgres
 ```
+
+MacやLinuxでは、`.\mvnw.cmd` を `./mvnw` に読み替えてください。
 
 ## テスト
 
 ```
-mvn test
+.\mvnw.cmd test
 cd frontend && npm test
 ```
 

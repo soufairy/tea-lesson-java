@@ -29,9 +29,9 @@ jobs:
           java-version: "21"
           cache: maven
       - name: H2でテスト
-        run: mvn -B -ntp test
+        run: ./mvnw -B -ntp test
       - name: PostgreSQLでテスト
-        run: mvn -B -ntp test
+        run: ./mvnw -B -ntp test
         env:
           SPRING_PROFILES_ACTIVE: postgres
   frontend:
@@ -56,7 +56,7 @@ jobs:
         working-directory: frontend
       - name: 画面からJavaまでつながるか
         run: |
-          mvn -B -ntp -q spring-boot:run > /tmp/java.log 2>&1 &
+          ./mvnw -B -ntp -q spring-boot:run > /tmp/java.log 2>&1 &
           (cd frontend && npm run dev > /tmp/vite.log 2>&1) &
           for i in $(seq 60); do
             if curl -fsS http://localhost:5173/api/lessons -o /tmp/out.json 2>/dev/null; then break; fi
@@ -65,3 +65,31 @@ jobs:
           cat /tmp/out.json || { cat /tmp/java.log /tmp/vite.log; exit 1; }
           grep -q '"status":"EXTRA"' /tmp/out.json
           curl -fsS http://localhost:5173/ | grep -q 'レッスン一覧'
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+      - name: READMEの手順どおりに起動して、画面からJavaまでつながるか
+        run: |
+          Start-Process cmd -ArgumentList '/c', '.\mvnw.cmd spring-boot:run > java.log 2>&1'
+          cd frontend
+          cmd /c "npm install --no-audit --no-fund"
+          if ($LASTEXITCODE) { exit 1 }
+          Start-Process cmd -ArgumentList '/c', 'npm run dev > ..\vite.log 2>&1'
+          foreach ($i in 1..90) {
+            Start-Sleep 2
+            try { $r = Invoke-WebRequest -UseBasicParsing http://localhost:5173/api/lessons -TimeoutSec 5 } catch { continue }
+            if ($r.Content -match '"status":"EXTRA"') { Write-Host $r.Content; exit 0 }
+          }
+          Get-Content ..\java.log, ..\vite.log
+          exit 1
