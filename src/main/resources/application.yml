@@ -1,0 +1,22 @@
+# 何も指定しないときは、H2（インストール不要の練習用DB）で動く。止めると中身は消える
+spring:
+  datasource:
+    url: jdbc:h2:mem:tea;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+      schema-locations: classpath:db/schema.sql
+      data-locations: classpath:db/data.sql
+---
+# PostgreSQLで動かすとき：--spring.profiles.active=postgres（compose.yml の練習用DB）
+spring:
+  config:
+    activate:
+      on-profile: postgres
+  datasource:
+    url: jdbc:postgresql://localhost:5432/tea
+    username: tea
+    password: tea

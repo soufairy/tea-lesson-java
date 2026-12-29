@@ -1,0 +1,59 @@
+openapi: 3.0.3
+info:
+  title: 紅茶教室 レッスンAPI（学習用）
+  version: 0.1.0
+servers:
+  - url: http://localhost:8080
+paths:
+  /api/lessons:
+    get:
+      summary: これからのレッスンの一覧
+      parameters:
+        - name: themeId
+          in: query
+          description: テーマで絞る
+          schema: { type: integer, format: int64 }
+        - name: availableOnly
+          in: query
+          description: 満席を除く
+          schema: { type: boolean, default: false }
+      responses:
+        "200":
+          description: 日付の早い順
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Lesson" }
+        "400": { description: 値の形が違う }
+  /api/lessons/{id}:
+    get:
+      summary: レッスン1件
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer, format: int64 }
+      responses:
+        "200":
+          description: 見つかった
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Lesson" }
+        "400": { description: 値の形が違う }
+        "404": { description: 見つからない、または非公開 }
+components:
+  schemas:
+    Lesson:
+      type: object
+      required: [id, themeName, lessonDate, startTime, endTime, fee, capacity, status]
+      properties:
+        id: { type: integer, format: int64 }
+        themeName: { type: string }
+        lessonDate: { type: string, format: date }
+        startTime: { type: string, example: "11:30" }
+        endTime: { type: string, example: "14:30" }
+        fee: { type: integer, description: 円 }
+        capacity: { type: integer }
+        status: { type: string, enum: [OPEN, EXTRA, FULL], description: 募集中・追加募集・満席 }
+        seatsLeft: { type: integer, nullable: true, description: 追加募集のときだけ入る }
